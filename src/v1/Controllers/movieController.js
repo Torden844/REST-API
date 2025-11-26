@@ -1,84 +1,93 @@
-const { getAllMovies, getMoviesByDirector, addMovie, getMovieById, getMoviesByYear, deleteMovieById, updateMovieById } = require('../Data/DB_movies');
-
-const featchAllMovies = async (req, res) => {
+const {getMoviesByDirector, getAllMovies, addMovie, getMovieById, deleteMovieById, updateMovieById, getMoviesByYear} = require('../Data/DB_movies');
+ 
+// Get all movies
+const fetchAllMovies = async (req, res) => {
     try {
         const movies = await getAllMovies();
-        res.status(200).json({ success: true, data: movies });
+        res.status(200).json({success: true, data: movies});
     } catch (error) {
-        res.status(500).json({ success: false, message: 'Server Error' });
+        res.status(500).json({ success: false, error: 'Failed to fetch movies' });
     }
 };
-
-const featchMoviesById = async (req, res) => {
+ 
+// GET movie by ID
+const fetchMovieById = async (req, res) => {
     try {
-        const {id} = req.perams;
-        const movie = await getMovieById(id);
-        res.status(200).json({ success: true, data: movie });
-    } catch (error) {
-        res.status(500).json({ success: false, message: 'Server Error' });
-    }
-};
-
-const featchMoviesByDirector = async (req, res) => {
-    try {
-        const {director} = req.perams;
-        const movies = await getMoviesByDirector(director);
-        res.status(200).json({ success: true, data: movies });
-    } catch (error) {
-        if (!movies) {
-            return res.status(404).json({ success: false, message: 'No movies found for the specified director' });
+        const movie = await getMovieById(req.params.id);
+        res.status(200).json({success: true, data: movie});
+        if (!movie) {
+            return res.status(404).json({ success: false, error: 'Movie not found' });
         }
-        res.status(500).json({ success: false, message: 'Server Error' });
+    } catch (error) {
+        res.status(500).json({ success: false, error: 'Failed to fetch movie' });
     }
 };
-
+ 
+// Get movies by director
+const fetchMoviesByDirector = async (req, res) => {
+    try {
+        const director = await getMoviesByDirector(req.params.director);
+        res.status(200).json({success: true, data: director});
+        if (!director) {
+            return res.status(404).json({ success: false, error: 'Director not found' });
+        }
+    } catch (error) {
+        res.status(500).json({ success: false, error: 'Failed to fetch movies by director' });
+    }
+};
+ 
+// Add movie
 const createMovie = async (req, res) => {
     try {
-        const {title, director, year} = req.body;
-        const newMovie = await addMovie({title, director, year});
+        const { director, year, title } = req.body;
+        const newMovie = await addMovie({ director, year, title });
         res.status(201).json({ success: true, data: newMovie });
     } catch (error) {
-        res.status(500).json({ success: false, message: 'Faild to add movie' });
+        res.status(500).json({ success: false, error: 'Failed to add movie' });
     }
 };
-
-const modifieMovieById = async (req, res) => {
+ 
+// update movie by ID
+const modifyMovieById = async (req, res) => {
     try {
-        const {id} = req.perams;
+        const {id} = req.params;
         const {title, director, year} = req.body;
         const updatedMovie = await updateMovieById(id, {title, director, year});
-        res.status(200).json({ success: true, data: updatedMovie });
+        res.status(200).json({success: true, data: updatedMovie});
     } catch (error) {
-        res.status(500).json({ success: false, message: 'Server Error' });
+        console.error(error);
+        res.status(500).json({ success: false, error: 'Failed to update movie' });
     }
-};
-
-const getMoviesByYear = async (req, res) => {
+}
+ 
+// GET movies by year
+const fetchMoviesByYear = async (req, res) => {
     try {
-        const {year} = req.perams;
+        const {year} = req.params;
         const movies = await getMoviesByYear(year);
-        res.status(200).json({ success: true, data: movies });
+        res.status(200).json({success: true, data: movies});
     } catch (error) {
-        res.status(500).json({ success: false, message: 'faild to get movie by year' });
+        res.status(500).json({ success: false, error: 'Failed to fetch movies by year' });
     }
-};
-
+}
+ 
+// Delete movie by ID
 const removeMovieById = async (req, res) => {
     try {
-        const {id} = req.perams;
-        const success = await deleteMovieById(id);
-        res.status(200).json({ success: true, message: 'Movie deleted successfully' });
+        const {id} = req.params;
+        const deleteed = await deleteMovieById(id);
+        res.status(200).json({success: true, message: 'Movie deleted successfully'});
     } catch (error) {
-        res.status(500).json({ success: false, message: 'Server Error' });
+        res.status(500).json({ success: false, error: 'Failed to delete movie' });
     }
-};
-
+}
+ 
 module.exports = {
-    featchAllMovies,
-    featchMoviesById,
-    featchMoviesByDirector,
+    fetchAllMovies,
+    fetchMovieById,
+    fetchMoviesByDirector,
     createMovie,
-    modifieMovieById,
-    getMoviesByYear,
+    modifyMovieById,
+    fetchMoviesByYear,
     removeMovieById
 };

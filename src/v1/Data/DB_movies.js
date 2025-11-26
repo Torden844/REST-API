@@ -1,9 +1,9 @@
 let movies = [
-    { id: 1, title: 'lord of the rings', director: 'Peter Jackson', year: 2001 },
-    { id: 2, title: 'Gulltransporten', director: 'Hallvard Bræin', year: 2022 },
-    { id: 3, title: 'Pinocchio', director: 'Guillermo del Toro', year: 2022 },
-    { id: 4, title: 'Pacific Rim', director: 'Guillermo del Toro', year: 2013 },
-    { id: 5, title: 'maze runner', director: 'Wes Ball', year: 2014 },
+    { id: 1, title: 'Johnny English', director: 'Peter Howitt', year: 2003 },
+    { id: 2, title: 'Singham', director: 'Rohit Shetty', year: 2011 },
+    { id: 3, title: 'Golmaal: Fun Unlimited', director: 'Rohit Shetty', year: 2006 },
+    { id: 4, title: 'Terminator 3: Rise of the Machines', director: 'Jonathan Mostow', year: 2003 },
+    { id: 5, title: 'Aashiqui 2', director: 'Mohit Suri', year: 2013 },
 ];
  
 // Get all movies
